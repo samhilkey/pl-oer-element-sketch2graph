@@ -1,0 +1,25 @@
+<pl-question-panel>
+  <p>
+    Sketch the graph of $y = \dfrac{1}{x-1} + 2$ on the axes below
+    ($-5 \le x \le 5$, $-5 \le y \le 5$).
+  </p>
+  <p>
+    You can draw directly on the canvas, or draw on graph paper and press the
+    <strong>Photo</strong> button to import your sketch.
+    <strong>Draw only the curve itself</strong>, without asymptotes, arrows or labels.
+  </p>
+</pl-question-panel>
+
+<pl-sketch-extension answers-name="graph" x-range="-5,5" y-range="-5,5" width="500" height="500"
+    unit-grid="true" allow-hand-drawn="true" allow-point-calibration="true" allow-overlap="true">
+  <pl-sketch-tool id="draw" type="free-draw" label="Your graph"></pl-sketch-tool>
+  <!-- Grade each branch separately, leaving a gap around the vertical asymptote x = 1.
+       Each x-range covers only the part of the branch that is on screen (-5 <= y <= 5). -->
+  <pl-sketch-grade type="match-function" tool-id="draw" function="1/(x-1)+2" x-range="-5,0.8"
+      feedback="Check the left branch: it should pass through (0, 1) and approach y = 2 from below on the far left."></pl-sketch-grade>
+  <pl-sketch-grade type="match-function" tool-id="draw" function="1/(x-1)+2" x-range="1.35,5"
+      feedback="Check the right branch: it should pass through (2, 3) and approach y = 2 from above on the far right."></pl-sketch-grade>
+  <!-- The graph is undefined at x = 1, so nothing should be drawn across the asymptote. -->
+  <pl-sketch-grade type="undefined-in" tool-id="draw" x-range="0.8,1.2" tolerance="10"
+      feedback="The graph is undefined at x = 1. Don't connect the two branches."></pl-sketch-grade>
+</pl-sketch-extension>

@@ -1,0 +1,25 @@
+<pl-question-panel>
+  <p>
+    Sketch the graph of $y = (x-1)^2 - 4$ on the axes below
+    ($-5 \le x \le 5$, $-5 \le y \le 5$).
+  </p>
+  <p>
+    You can draw directly on the canvas, or draw on graph paper and press the
+    <strong>Photo</strong> button to import your sketch.
+    <strong>Draw only the curve itself</strong>, without asymptotes, arrows or labels.
+  </p>
+</pl-question-panel>
+
+<!--
+  unit-grid="true"        grid lines every 1 unit, which matches graph paper
+  allow-hand-drawn="true" adds the Photo button (the photo import)
+  allow-point-calibration="true" lets the student mark known points during repair
+  allow-overlap="true"    the imported stroke may double back slightly without an error
+-->
+<pl-sketch-extension answers-name="graph" x-range="-5,5" y-range="-5,5" width="500" height="500"
+    unit-grid="true" allow-hand-drawn="true" allow-point-calibration="true" allow-overlap="true">
+  <pl-sketch-tool id="draw" type="free-draw" label="Your graph"></pl-sketch-tool>
+  <!-- Only grade where the curve is on screen: y <= 5 gives -2 <= x <= 4. -->
+  <pl-sketch-grade type="match-function" tool-id="draw" function="(x-1)**2-4" x-range="-2,4"
+      feedback="Your sketch does not follow y = (x-1)^2 - 4 closely enough. Check the vertex (1, -4) and the x-intercepts."></pl-sketch-grade>
+</pl-sketch-extension>

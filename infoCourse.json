@@ -1,0 +1,17 @@
+{
+    "uuid": "34890d9f-26c9-485e-b09e-60df1675bc5a",
+    "name": "OER Sketch Photo",
+    "title": "Element: Sketch with Photo Import",
+    "options": {
+        "useNewQuestionRenderer": true
+    },
+    "assessmentSets": [],
+    "topics": [
+        {"name": "Graph sketching", "color": "blue3", "description": "Sketching graphs of functions"}
+    ],
+    "tags": [
+        {"name": "author:ucberkeley", "color": "blue3", "description": "Created at UC Berkeley (STAR course)"},
+        {"name": "license:CC-BY-NC", "color": "yellow3", "description": "Creative Commons Attribution-NonCommercial"}
+    ],
+    "timezone": "America/Los_Angeles"
+}

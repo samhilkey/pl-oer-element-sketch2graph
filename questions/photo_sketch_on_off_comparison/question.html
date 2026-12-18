@@ -1,0 +1,27 @@
+<pl-question-panel>
+  <p>Sketch the graph of $f(x) = x^2$ twice: once with the photo import and once without.</p>
+</pl-question-panel>
+
+<pl-card>
+  <pl-question-panel>
+    <p><strong>Photo import on.</strong> This canvas sets <code>allow-hand-drawn="true"</code>,
+      so the toolbar has a <strong>Photo</strong> button.</p>
+  </pl-question-panel>
+  <pl-sketch-extension answers-name="photo_on" x-range="-5,5" y-range="-5,5"
+      width="500" height="500" unit-grid="true" allow-hand-drawn="true">
+    <pl-sketch-tool id="sp" type="spline" label="Your graph"></pl-sketch-tool>
+    <pl-sketch-grade type="match-function" tool-id="sp" function="x**2" x-range="-2.2,2.2"></pl-sketch-grade>
+  </pl-sketch-extension>
+</pl-card>
+
+<pl-card>
+  <pl-question-panel>
+    <p><strong>Photo import off.</strong> The same canvas without the attribute. It behaves
+      exactly like the built-in <code>pl-sketch</code> element.</p>
+  </pl-question-panel>
+  <pl-sketch-extension answers-name="photo_off" x-range="-5,5" y-range="-5,5"
+      width="500" height="500" unit-grid="true">
+    <pl-sketch-tool id="sp2" type="spline" label="Your graph"></pl-sketch-tool>
+    <pl-sketch-grade type="match-function" tool-id="sp2" function="x**2" x-range="-2.2,2.2"></pl-sketch-grade>
+  </pl-sketch-extension>
+</pl-card>

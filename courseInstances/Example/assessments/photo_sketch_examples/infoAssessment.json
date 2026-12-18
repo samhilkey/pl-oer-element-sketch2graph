@@ -1,0 +1,25 @@
+{
+    "uuid": "917449d9-1a61-4de7-9356-353981be4820",
+    "type": "Homework",
+    "title": "Sketch a graph on paper and import a photo",
+    "set": "Homework",
+    "number": "1",
+    "allowAccess": [
+        {
+            "startDate": "2024-01-01T00:00:00",
+            "endDate": "2099-12-31T23:59:59",
+            "credit": 100
+        }
+    ],
+    "zones": [
+        {
+            "title": "Example questions",
+            "questions": [
+                {"id": "photo_sketch_freeform_demo", "points": 1, "maxPoints": 1},
+                {"id": "photo_sketch_parabola", "autoPoints": 1, "maxAutoPoints": 3},
+                {"id": "photo_sketch_rational_asymptote", "autoPoints": 1, "maxAutoPoints": 3},
+                {"id": "photo_sketch_on_off_comparison", "autoPoints": 1, "maxAutoPoints": 3}
+            ]
+        }
+    ]
+}
