@@ -1,7 +1,7 @@
 {
     "uuid": "34890d9f-26c9-485e-b09e-60df1675bc5a",
-    "name": "OER Sketch Photo",
-    "title": "Element: Sketch with Photo Import",
+    "name": "Oer-sketch2graph",
+    "title": "Sketch2Graph photo import for pl-sketch",
     "options": {
         "useNewQuestionRenderer": true
     },

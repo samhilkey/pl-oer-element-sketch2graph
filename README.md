@@ -1,4 +1,4 @@
-# PrairieLearn OER Element: Sketch with Photo Import
+# PrairieLearn OER Element: Sketch2Graph (photo import for pl-sketch)
 
 This element was developed by Sam Hilkey and Zhe Sun in the STAR course at UC Berkeley (Fall 2026, Prof. Armando Fox). Go Bears! Please test the element carefully and understand its features and limitations before you use it in a course. It is provided as-is and is not officially maintained by PrairieLearn, so we can offer only limited support.
 
@@ -31,13 +31,13 @@ Everything runs in the student's browser. The photo is never uploaded or stored,
 This repository is a small, self-contained PrairieLearn course. To run it locally with [Docker](https://docs.prairielearn.com/installing/):
 
 ```bash
-git clone https://github.com/samhilkey/pl-oer-element-sketch-photo.git
+git clone https://github.com/samhilkey/pl-oer-element-sketch2graph.git
 docker run -it --rm -p 3000:3000 \
-  -v "$PWD/pl-oer-element-sketch-photo":/course \
+  -v "$PWD/pl-oer-element-sketch2graph":/course \
   prairielearn/prairielearn
 ```
 
-Open <http://localhost:3000>, click **Load from disk**, and open the course **OER Sketch Photo**.
+Open <http://localhost:3000>, click **Load from disk**, and open the course **Oer-sketch2graph**.
 
 - To try the questions one by one, go to **Questions** and open any question's **Preview**.
 - To try them as a student would, open the course instance **Example**, then the assessment **HW1: Sketch a graph on paper and import a photo**.
