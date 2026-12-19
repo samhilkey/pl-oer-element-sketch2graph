@@ -57,6 +57,18 @@ To simulate authoring, edit any `questions/*/question.html` file (for example, c
 
 The assessment [`photo_sketch_examples`](courseInstances/Example/assessments/photo_sketch_examples/infoAssessment.json) contains all four.
 
+## Checking a photo import
+
+Run `node --test tests/photo-import.test.cjs` from the repository root with Node.js 20 or later. The [tests](tests/photo-import.test.cjs) use synthetic curves and a stand-in for the canvas. They check what happens **after** recognition, when the student confirms a graph. No extra packages are needed.
+
+To check recognition and grading in PrairieLearn, open **Example → HW1**. Select **Import photo** (the camera icon), then **Choose photo**. Compare the paper sketch with the preview, then confirm the import and check the canvas. If they differ, note where the first change appears.
+
+| Example and sample photo | What to check |
+|---|---|
+| Rational function · [paper_rational.jpg](docs/sample_photos/paper_rational.jpg) | Follow both branches through the preview and onto the canvas. The gap at $x = 1$ should stay open. After **Save & Grade**, check the feedback for each branch and for the gap separately. |
+| Parabola · [paper_parabola.jpg](docs/sample_photos/paper_parabola.jpg) | Check that the vertex is near $(1,-4)$. If the trace misses part of the curve, choose **No, let me fix it**, repair the trace, and verify that the canvas matches the corrected preview. |
+| Photo on/off · [paper_x2.jpg](docs/sample_photos/paper_x2.jpg) | On the second canvas, select **Draw or edit** (the spline tool) and place a few points. Only the first toolbar should offer **Import photo**. Import the sample there and check that the points on the second canvas stay in place. |
+
 ## Using the element in your course
 
 1. Copy the folder `elements/pl-sketch-extension/` into the `elements/` folder of your course repository and sync.
