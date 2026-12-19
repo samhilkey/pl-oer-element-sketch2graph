@@ -155,9 +155,9 @@ const STAR_PHOTO_ICON = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent
   '3.172 4zm.5 2a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1m9 2.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0"/></svg>')
 
 // SketchResponse builds its toolbar from "registerToolbarItem" events: the drawing tools
-// first ("Select", "Your graph", ...), then a separator, then Delete/Undo/Redo/Help.
+// first ("Select", "Draw or edit", ...), then a separator, then Delete/Undo/Redo/Help.
 // The tools load asynchronously, so hooking the bus now (right after construction) lets
-// us slip a "Photo" button in just before that first separator, i.e. right after the
+// us slip the "Import photo" button in just before that first separator, i.e. right after the
 // last drawing tool. The toolbar's own renderer then styles it, handles it on narrow
 // screens (the "More" menu) and calls our action when it is pressed.
 function starRegisterPhotoTool (id, si, open) {
@@ -171,8 +171,8 @@ function starRegisterPhotoTool (id, si, open) {
       emit.call(bus, 'registerToolbarItem', {
         type: 'button',
         id: id + '-star-photo',
-        label: 'Photo',
-        icon: { src: STAR_PHOTO_ICON, alt: 'Photo' },
+        label: 'Import photo',
+        icon: { src: STAR_PHOTO_ICON, alt: '' },
         action: open
       })
     }
@@ -190,7 +190,7 @@ function starAddHandDrawnButton (id, si, config) {
     const container = document.getElementById(id + '-si-container')
     if (!container || document.getElementById(id + '-star-panel')) return
 
-    // Normally the photo route is a "Photo" button in the canvas toolbar (registered
+    // Normally the photo route is the "Import photo" button in the canvas toolbar (registered
     // below, before the toolbar is built). If that hook could not be installed, fall
     // back to a small floating camera button so the route never silently disappears.
     if (!toolbarHooked) {
@@ -201,8 +201,8 @@ function starAddHandDrawnButton (id, si, config) {
           type="button"
           class="btn btn-light border border-dark position-absolute translate-middle bottom-0 start-0 m-3"
           id="${id}-star-photo-btn"
-          title="Submit a photo of a hand-drawn graph"
-          aria-label="Submit a photo of a hand-drawn graph"
+          title="Import photo"
+          aria-label="Import photo"
         >
           <i class="bi bi-camera-fill" aria-hidden="true"></i>
         </button>
