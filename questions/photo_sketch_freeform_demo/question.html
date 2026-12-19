@@ -1,19 +1,23 @@
 <pl-question-panel>
   <p>
-    Draw any graph on graph paper with a dark pen or marker, then press the
-    <strong>Photo</strong> button in the canvas toolbar. Take or choose a photo, check
-    the result, and press <strong>Yes, put it on the canvas</strong>. Your curve appears
-    on the canvas below, where you can keep editing it.
+    Draw any graph on graph paper with a dark pen or marker. Select
+    <strong>Import photo</strong> to take or choose a photo. Check the preview,
+    then select <strong>Yes, put it on the canvas</strong>.
+  </p>
+  <p>
+    Select <strong>Draw or edit</strong> to change the imported graph or to draw
+    directly on the canvas without a photo.
+    <span class="d-md-none">If a tool is hidden, open <strong>More</strong>.</span>
   </p>
   <p>This question is not graded. Use it to try out the photo import.</p>
 </pl-question-panel>
 
 <!--
-  allow-hand-drawn="true" adds the Photo button.
+  allow-hand-drawn="true" adds the Import photo button.
   allow-blank="true" lets the student submit without drawing anything.
   There are no pl-sketch-grade tags, so any submission is accepted.
 -->
 <pl-sketch-extension answers-name="photo" x-range="-10,10" y-range="-10,10"
     width="500" height="500" allow-hand-drawn="true" allow-blank="true">
-  <pl-sketch-tool id="fh" type="free-draw" label="Your graph"></pl-sketch-tool>
+  <pl-sketch-tool id="fh" type="free-draw" label="Draw or edit"></pl-sketch-tool>
 </pl-sketch-extension>
