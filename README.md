@@ -3,7 +3,7 @@
 This element was developed by Sam Hilkey and Zhe Sun in the STAR course at UC Berkeley (Fall 2026, Prof. Armando Fox). Go Bears! Please test the element carefully and understand its features and limitations before you use it in a course. It is provided as-is and is not officially maintained by PrairieLearn, so we can offer only limited support.
 
 - Project poster and slides: **[STAR project slides](https://drive.google.com/file/d/1GgIRuvJvc0LHiFusnHn7c4tvOCQBMQPB/view?usp=sharing)**
-- Element: `pl-sketch-extension`, a modified copy of PrairieLearn's built-in [`pl-sketch`](https://docs.prairielearn.com/elements/#pl-sketch-element) element
+- Element: `pl-sketch-extension`, a modified copy of PrairieLearn's built-in [`pl-sketch`](https://docs.prairielearn.com/elements/pl-sketch/) element
 
 ## What it does
 
@@ -74,7 +74,7 @@ To check recognition and grading in PrairieLearn, open **Example → HW1**. Sele
 ## Using the element in your course
 
 1. Copy the folder `elements/pl-sketch-extension/` into the `elements/` folder of your course repository and sync.
-2. In a question, use `<pl-sketch-extension>` wherever you would use `<pl-sketch>`, and add `allow-hand-drawn="true"`. The `pl-sketch-tool`, `pl-sketch-grade` and `pl-sketch-initial` tags work as in `pl-sketch`.
+2. In a question, use `<pl-sketch-extension>` wherever you would use `<pl-sketch>`, and add `allow-hand-drawn="true"`. The `pl-sketch-tool`, `pl-sketch-grade`, `pl-sketch-initial` and `pl-sketch-solution` tags work as in `pl-sketch`. All parameters are listed below.
 3. The question needs at least one editable curve tool (`free-draw`, `spline` or `polyline`). The imported curve goes into the first such tool. Its `label` sets the drawing button text. If you change **Draw or edit**, use the same wording in the student instructions.
 
 ### Example
@@ -87,19 +87,39 @@ To check recognition and grading in PrairieLearn, open **Example → HW1**. Sele
 </pl-sketch-extension>
 ```
 
-### Element attributes
+### Parameters
 
-`pl-sketch-extension` accepts the `pl-sketch` attributes `answers-name`, `weight`, `x-range`, `y-range`, `width`, `height`, `enforce-bounds`, `read-only`, `overlay-solution` and `allow-blank`, with the same meaning and defaults. See the [`pl-sketch` documentation](https://docs.prairielearn.com/elements/#pl-sketch-element). It adds these attributes:
+The first ten element attributes and all inner tags work as in `pl-sketch`. For details on each tool and grading type, see the [`pl-sketch` documentation](https://docs.prairielearn.com/elements/pl-sketch/).
 
-| Attribute | Type | Description |
-|-----------|------|-------------|
-| `allow-hand-drawn` | boolean (default: `false`) | Adds the **Import photo** button to the canvas toolbar. The button appears only while the question can be answered, not on read-only canvases or in submitted answers. |
-| `unit-grid` | boolean (default: `false`) | Draws a grid line at every unit, so the canvas looks like graph paper. Recommended with `allow-hand-drawn`, with a range of about -5 to 5 or -10 to 10. |
-| `allow-overlap` | boolean (default: `false`) | By default, two strokes of the same curve tool that cover the same x values give a format error, as in `pl-sketch`. Set this to `true` to accept them. This helps with hand-drawn curves that double back slightly. |
-| `allow-point-calibration` | boolean (default: `false`) | In the repair tools, lets the student mark points with known coordinates (for example, an intercept) to set the scale. The canvas saves the marked points with the submission and shows them again. |
-| `photo-workflow` | string (default: `"paper"`) | `"paper"` is the photo import described above. `"trace"` selects an earlier, experimental workflow in which the student marks the axes and traces each branch by hand. Most courses should keep the default. |
+#### `pl-sketch-extension`
 
-`pl-sketch-extension` was copied from `pl-sketch` in Fall 2026. Newer `pl-sketch` attributes, such as `x-axis-label` and `y-axis-label`, are not supported yet.
+| Attribute | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `answers-name` | string (**required**) | — | Unique name for the element. |
+| `weight` | integer | `1` | Weight of the element in the question score. |
+| `x-range` | string | `"-5,5"` | x-axis range, such as `"-10,10"`. |
+| `y-range` | string | `"-5,5"` | y-axis range. |
+| `width` | integer | `800` | Canvas width in pixels (at most 900). |
+| `height` | integer | `450` | Canvas height in pixels. Use the same value as `width` for square grid boxes. |
+| `read-only` | boolean | `false` | Show the canvas without a toolbar. |
+| `overlay-solution` | boolean | `true` | Draw the sample solution over the submission when the answer is shown. |
+| `enforce-bounds` | boolean | `false` | Keep objects from being dragged off the canvas. |
+| `allow-blank` | boolean | `false` | Allow an empty canvas to be submitted. |
+| `allow-hand-drawn` | boolean | `false` | *New.* Add the **Import photo** button. |
+| `unit-grid` | boolean | `false` | *New.* Draw a grid line at every unit, like graph paper. |
+| `allow-overlap` | boolean | `false` | *New.* Accept overlapping strokes of the same curve tool instead of giving a format error. |
+| `allow-point-calibration` | boolean | `false` | *New.* Let students mark known points to set the scale during photo repair. |
+| `photo-workflow` | string | `"paper"` | *New.* `"paper"`, or `"trace"` for an older, experimental workflow. |
+
+#### Inner tags
+
+| Tag | Required attributes | Optional attributes |
+|-----|---------------------|---------------------|
+| `pl-sketch-tool` | `type` (`free-draw`, `spline`, `polyline`, `polygon`, `line`, `point`, `horizontal-line` or `vertical-line`), `id` | `label`, `color`, `limit`, `read-only`, `helper`, `group`; depending on type: `dash-style`, `direction-constraint`, `length-constraint`, `arrowhead`, `size`, `hollow`, `fill-color`, `opacity` |
+| `pl-sketch-grade` | `type` (`match-function`, `match`, `count`, `defined-in`, `undefined-in`, `less-than`, `greater-than`, `monot-increasing`, `monot-decreasing`, `concave-up` or `concave-down`), `tool-id` | `x-range`, `tolerance`, `weight`, `feedback`, `stage`, `debug`; depending on type: `function`, `x`, `y`, `count`, `mode`, `endpoint`, `allow-undefined`, `xy-flip`, `y-range` |
+| `pl-sketch-initial`, `pl-sketch-solution` | `tool-id`, and either `coordinates` or `function` | `x-range` |
+
+Photo import fills the first editable `free-draw`, `spline` or `polyline` tool. Newer `pl-sketch` attributes such as `x-axis-label` are not supported yet.
 
 ### Writing good photo questions
 
